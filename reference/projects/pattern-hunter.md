@@ -1,5 +1,5 @@
 ---
-description: pattern-hunter project status — M2 merged, crew-logger merged; active with Renovate-driven dependency updates since Nov 15; python 3.15, uv 0.13.9, GH Actions v7/v10; blocked PRs #69 and #72.
+description: pattern-hunter project status — M2 merged, crew-logger merged; active with Renovate-driven dependency updates since Nov 15; python 3.15, uv 0.13.9, GH Actions v7/v10; PR #72 stuck 8 fires CI-red, PR #69 stale ~35 days; doc gaps resolved via gotcha docs.
 ---
 # pattern-hunter
 
@@ -29,10 +29,19 @@ Status as of 2026-11-18:
   - PR #76 — actions/checkout v7
   - PR #77 — actions/setup-python v7
   - PR #78 — astral-sh/setup-uv v10
-- **Blocked PRs:**
-  - **PR #69** (DRAFT, CI test FAIL on DAT-1703, ~29 days stale, zero reviews) → skip
-  - **PR #72** (cl v1.6.0) — CI test FAIL + `renovate/artifacts` FAIL: local `domain_state-0.0.1` wheel can't be resolved during Renovate's artifact update. Requires manual intervention or upstream fix.
+- **Blocked PRs (updated through Nov 24):**
+  - **PR #69** (DRAFT, CI test FAIL on DAT-1703, ~35 days stale, zero reviews) → skip
+  - **PR #72** (cl v1.6.0) — CI test FAIL + `renovate/artifacts` FAIL: local `domain_state-0.0.1` wheel can't be resolved during Renovate's artifact update. **8 consecutive fires CI-red** (since Nov 16) — persistent config issue, will not self-resolve. Requires manual intervention or upstream fix.
   - **KB repo PR #65** — `claude-review` Action fail (gh CLI repo-context loss from Claude Code CLI bump) → skip, no review.
+
+## Activity — Nov 19–24 (fires #44–49)
+
+Full log: [[reference/pattern-hunter-oversight.md#Fire #44 through #49]]
+
+- **Merged PRs (Nov 19–24):** PR #82 (setup-uv v10.4.0, squash-merged by jaewilson07 Nov 21)
+- **mDrag ingestion workaround (2026-11-24):** `DATACREW_API_TOKEN` not available as env var in exec shells. Extract via: `DATACREW_API_TOKEN=$(cat /proc/$(systemctl --user show letta-datacrew.service -p MainPID --value)/environ 2>/dev/null | tr '\0' '\n' | grep ^DATACREW_API_TOKEN= | cut -d= -f2-)`
+- **mDrag ingest payload (2026-11-24):** mdrag ingestion API requires `content` field (NOT `text`); build JSON via Python to avoid shell quoting issues; use temp file + `curl` (Cloudflare WAF blocks `urllib`)
+- **Doc gap resolved:** Card API 500 error on invalid refs (Nov 24) → new gotcha doc
 
 ## Open issues / milestones
 

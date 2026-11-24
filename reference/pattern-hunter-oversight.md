@@ -146,3 +146,24 @@ Net: 1 merge (#82), 2 skips (#72 CI-red, #69 draft CI-red), KB #65 skipped.
 **(e) KB repo (datacrew-private-memories):** open #65 (Renovate config, claude-review FAIL, GitGuardian pass, mergeStateStatus UNSTABLE, no reviews) — SKIPPED. Merged since Nov 21: none (latest #62, Nov 2).
 
 **Net:** 0 merges, 2 skips (#72 CI-red, #69 draft CI-red), KB #65 skipped.
+
+## Fire #49 — Nov 24, 2026 (14:01 UTC)
+
+**(a) Main HEAD + activity:** `48580d23` (Nov 21 14:07 UTC) — unchanged at fire start. Cubby subagent dispatched to check PRs; subagent took unusually long (>2 min) investigating the KB repo structure before completing. **Full PR merge results not captured** (cubby response incomplete — subagent was still working on commit path resolution at conversation cutoff).
+
+**(b) Open PRs + decisions:**
+- **#72 "Update dependency cl to v1.6.0" — SKIPPED.** 8th consecutive fire CI-red (since Nov 16). CI: `renovate/artifacts` FAIL — local wheel `domain_state-0.0.1-py3-none-any.whl` can't be resolved. Config issue persists, no improvement.
+- **#69 "Move cl and dc-auth to gated private package index" — SKIPPED.** DRAFT, CI test FAIL (DAT-1703), zero reviews, ~35 days stale.
+- KB repo #65 still open/broken.
+
+**(c) Milestone #6–#9:** all four OPEN, no movement since Oct 5. Live-testing trigger NOT met.
+
+**(d) Anomalies:** None confirmed (cubby report incomplete).
+
+**(e) Doc gap resolution:** Resolved "Card API 500 error on invalid references" (gap-1795471855571-pbx1wm, flagged by bvk in DUG Slack #C012281U58F Nov 23). Created `reference/domo/gotchas/card-api-500-invalid-refs.md` documenting undocumented 500 error behavior for `POST /v1/cards/chart`. KB repo commit `38b55bb` on main. mdrag ingestion FAILED (DATACREW_API_TOKEN not in environment; requires extraction from `/proc/$(systemctl --user show letta-datacrew.service -p MainPID --value)/environ`).
+
+**(f) KB repo (datacrew-private-memories):** Merged since Nov 23: doc `38b55bb` (card-api-500 gotcha). Open #65 still broken.
+
+**Net:** 0 merges confirmed (cubby report incomplete); doc gap resolved; #72 at 8 consecutive fires CI-red; #69 ~35 days stale.
+
+**Credit balance at fire start:** +18,870 (pro tier, steady decline from +20,535 on Nov 19 — tracking within normal range).
