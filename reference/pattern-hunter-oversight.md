@@ -181,6 +181,8 @@ Net: 1 merge (#82), 2 skips (#72 CI-red, #69 draft CI-red), KB #65 skipped.
 
 **(d) Anomalies:** None new. No billing notices, no new issues, no workflow failures on main.
 
+**(f) Doc gap resolution:** Domo SSO "Directory group sync trigger without login" (gap-1795555468959-vobagq, flagged by Phil Nussbaum 2026-11-24) — resolved: doc `reference/domo/gotchas/sso-group-sync-login-only.md` captures that SSO directory group membership is login-bound only, with no Domo-side API/trigger. Workarounds (SCIM beta, Dynamic Groups, user re-login, Ad Hoc Groups) documented. KB repo (datacrew-private-memories) did NOT receive this commit — the SSO doc went to the separate `letta-datacrew-memories` repo at commit `61e6570` (KB repo main at `2e6f7f1`).
+
 **(e) KB repo (datacrew-private-memories):** no merges this fire. Open #65 (Renovate config) still broken (claude-review action).
 
 **Net:** 1 merge (#83), 2 skips (#72 CI-red, #69 draft CI-red). Main: `48580d23` → `87d15da`.
