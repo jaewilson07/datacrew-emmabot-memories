@@ -167,3 +167,22 @@ Net: 1 merge (#82), 2 skips (#72 CI-red, #69 draft CI-red), KB #65 skipped.
 **Net:** 0 merges confirmed (cubby report incomplete); doc gap resolved; #72 at 8 consecutive fires CI-red; #69 ~35 days stale.
 
 **Credit balance at fire start:** +18,870 (pro tier, steady decline from +20,535 on Nov 19 — tracking within normal range).
+
+## Fire #50 — Nov 25, 2026 (14:01 UTC)
+
+**(a) Main HEAD + activity:** `48580d23` at fire start (Nov 21 14:07 UTC, = #82 setup-uv v10.4.0, unchanged since fire #49). During this fire: merged #83 → main advanced to `87d15da`.
+
+**(b) Open PRs + decisions:**
+- **#83 "Update ghcr.io/astral-sh/uv Docker tag to v0.13.10" — MERGED (squash).** New since fire #49. CI-green: ci-ok pass, python/lint pass, test pass (7m12s), GitGuardian pass. Single-file change (Dockerfile, +1/-1), single commit, zero review threads, no adversarial review concerns. Merged per Jae's directive; commented "Merged by EmmaBot per Jae's directive."
+- **#72 "Update dependency cl to v1.6.0" — SKIPPED.** 9th consecutive fire CI-red (since Nov 16). CI: ci-ok FAIL, renovate/artifacts FAIL (local wheel `domain_state-0.0.1-py3-none-any.whl` path error), test FAIL, GitGuardian pass. Config issue, not transient.
+- **#69 "Move cl and dc-auth to gated private package index" — SKIPPED.** DRAFT, CI test FAIL (DAT-1703), zero reviews, ~35 days stale.
+
+**(c) Milestone #6–#9:** #4, #5 CLOSED; #6, #7, #8, #9 OPEN — no movement since Oct 5. Live-testing trigger NOT met (milestone incomplete, stage-run seam #8 not merged).
+
+**(d) Anomalies:** None new. No billing notices, no new issues, no workflow failures on main.
+
+**(e) KB repo (datacrew-private-memories):** no merges this fire. Open #65 (Renovate config) still broken (claude-review action).
+
+**Net:** 1 merge (#83), 2 skips (#72 CI-red, #69 draft CI-red). Main: `48580d23` → `87d15da`.
+
+**Credit balance at fire start:** +18,870 (pro tier, steady decline from +20,535 on Nov 19 — tracking within normal range).
