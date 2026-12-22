@@ -48,6 +48,13 @@ and verifiable:
      the repo ROOT, not under `en/`).
   2. `curl -L -A "<browser UA>" -o /dev/null -w %{http_code}` — **plain curl gets 405**
      (Salesforce UA-filtering); a browser UA gets 200.
+- **Recurrence (2026-12-22, Jim Stephenson SQL Server incremental thread):** I cited
+  `domo.com/docs/s/article/360043430431` as an "Incremental Sync for Database Connectors"
+  doc — a KB ID I *pattern-generated* from a neighbor ID (360043436173); it 404s. KB IDs
+  are deterministic **only when they come from a tool result** (RAG/search/fetch/hub repo)
+  — generating an ID by arithmetic from a known ID is the same hallucination class as
+  hash-slug construction. The hub-mirror grep (step 1) catches this instantly: the ID was
+  NOT-IN-HUB. Corrected in-thread with a follow-up post; doc gap flagged.
 
 ## Deterministic slug lookup: `domo-documentation-hub` (discovered 2026-10-12)
 
