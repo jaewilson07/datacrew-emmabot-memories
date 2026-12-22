@@ -142,3 +142,23 @@ description: Environment and tooling gotchas — bwrap, MCP server, mod scoping 
   empty ones, so it's safe), then commit.
 - **Why it matters**: the facade is retired per Jae's consolidation decision (2026-10-26) — files landing there
   are invisible to the real repo and quietly lost on the next facade cleanup.
+
+## mdrag ingest pipeline down — graphiti `llm_client` TypeError (2026-12-22)
+
+- **Symptom:** `POST /api/v1/ingest/web` accepts the job (2022 queued) then the job FAILS with
+  `Graphiti.__init__() got an unexpected keyword argument 'llm_client'` (TypeError, ~1s).
+  `POST /api/v1/ingest/text` returns HTTP 500 `internal_error` for every payload shape tried
+  (with/without title, metadata, org_id — all 500). Same root cause signature: a graphiti library
+  version mismatch on the mdrag host — code passes `llm_client` to a Graphiti constructor that
+  doesn't accept it. This is an mdrag bug, NOT routing/auth (auth works; 409s were just the
+  missing-collection disambiguation, resolved by top-level `collection_id`).
+- **Endpoint notes (verified 2026-12-22):** URL ingest = `POST /api/v1/ingest/web` (NOT `/ingest/url`
+  or `/ingest/crawl` — both 404). `collection_id` must be TOP-LEVEL in the body; nested in
+  metadata it 409s with org candidates (alix/datacrew/datacrew-public/diesel/domo/naed).
+  Job status = `GET /api/v1/jobs/{job_id}`.
+- **Impact:** all ingestion (and likely graph extraction) is down fleet-wide until fixed;
+  `save_url_to_knowledge`/`save_text_to_knowledge` MCP tools fail with 401 identity errors when
+  the token isn't forwarded (separate issue) and would hit the same pipeline failure anyway.
+- **Retry recipe:** once graphiti is fixed, re-ingest captured content via `POST /api/v1/ingest/text`
+  with `{"content": ..., "title": ..., "collection_id": "<id>"}` top-level, curl + X-DC-Token,
+  browser UA. Verify via `GET /api/v1/jobs/{id}` → succeeded.
