@@ -143,7 +143,7 @@ description: Environment and tooling gotchas — bwrap, MCP server, mod scoping 
 - **Why it matters**: the facade is retired per Jae's consolidation decision (2026-10-26) — files landing there
   are invisible to the real repo and quietly lost on the next facade cleanup.
 
-## mdrag ingest pipeline down — graphiti `llm_client` TypeError (2026-12-22)
+## mdrag ingest pipeline down — graphiti `llm_client` TypeError (2026-12-22 → RESOLVED 2026-12-24)
 
 - **Symptom:** `POST /api/v1/ingest/web` accepts the job (2022 queued) then the job FAILS with
   `Graphiti.__init__() got an unexpected keyword argument 'llm_client'` (TypeError, ~1s).
