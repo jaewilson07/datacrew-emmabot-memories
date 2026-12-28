@@ -1,0 +1,16 @@
+# The secrets scan ci-workflows runs on every Python adopter, kept here for the node repos that
+# have no Python CI. Same hook, same rev, same baseline discipline: create/refresh the baseline with
+#   uvx detect-secrets scan > .secrets.baseline
+# and commit it. Workflow files ARE scanned; only 40-char SHA pins are skipped, because the entropy
+# plugins flag those and every SHA bump would otherwise break a baseline entry.
+repos:
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args:
+          - --baseline
+          - .secrets.baseline
+          - --exclude-lines
+          - '^\s*(-\s*)?(uses|tooling-ref):\s*\S*[0-9a-f]{40}'
+        exclude: '(^|/)(pnpm-lock\.yaml|package-lock\.yaml|\.secrets\.baseline)$'
